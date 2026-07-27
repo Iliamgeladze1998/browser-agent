@@ -22,7 +22,9 @@ import time
 
 CHROME_PATH = "/root/.cache/ms-playwright/chromium-1228/chrome-linux64/chrome"
 CDP_PORT = 9222
-GEMINI_API_KEY = os.environ.get("GOOGLE_API_KEY", "REDACTED")
+GEMINI_API_KEY = os.environ.get("GOOGLE_API_KEY")
+if not GEMINI_API_KEY:
+    raise RuntimeError("GOOGLE_API_KEY environment variable is required. Set it in your .env file.")
 
 
 def launch_chrome():
